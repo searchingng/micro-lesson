@@ -1,0 +1,52 @@
+spring:
+  application:
+    name: "notification"
+  datasource:
+    url: "${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/ms_db}"
+    username: "${SPRING_DATASOURCE_USERNAME:ms_user}"
+    password: "${SPRING_DATASOURCE_PASSWORD:ms_user_pswd}"
+  jpa:
+    hibernate.ddl-auto: update
+    show-sql: true
+  profiles:
+    active: "dev"
+
+  cloud:
+    config:
+      discovery:
+        enabled: true
+        service-id: configserver
+  config:
+    import: configserver:http://localhost:8071
+
+accounts:
+  message: "Card server message 1234"
+server:
+  port: 8084
+  url: "http://localhost:${server.port}"
+
+eureka:
+  instance:
+    preferIpAddress: true
+  client:
+    fetchRegistry: true
+    registerWithEureka: true
+    serviceUrl:
+      defaultZone: http://localhost:8070/eureka/
+
+management:
+  endpoints:
+    web.exposure.include: "*"
+  endpoint:
+    health.probes.enabled: true
+  health:
+    readiness-state.enabled: true
+    liveness-state.enabled: true
+  info:
+    env.enabled: true
+
+info:
+  app:
+    name: ${spring.application.name}
+    description: "Notification service description"
+    version: "1.0.0"

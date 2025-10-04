@@ -1,0 +1,5 @@
+### encrypt
+POST localhost:8071/encrypt
+Content-Type: application/json
+
+some text

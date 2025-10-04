@@ -1,0 +1,29 @@
+spring:
+  datasource:
+    url: "${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/ms_db}"
+    username: "${SPRING_DATASOURCE_USERNAME:ms_user}"
+    password: "${SPRING_DATASOURCE_PASSWORD:ms_user_pswd}"
+  jpa:
+    hibernate.ddl-auto: "update"
+    show-sql: true
+
+server:
+  port: 8083
+  url: "http://localhost:${server.port}"
+accounts:
+  message: "Transaction micro-props"
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: "${EUREKA_CLIENT_SERVICEURL_DEFAULT_ZONE:http://localhost:8070/eureka/}"
+
+info:
+  app:
+    name: "transaction"
+    description: "Microservice Transaction application micro-props"
+    version: "1.0.0"
+
+logging:
+  level:
+    dasturlash.uz.transaction: INFO
