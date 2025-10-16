@@ -1,0 +1,117 @@
+services:
+
+  db:
+    image: postgres
+    container_name: postgres_db
+    restart: always
+    environment:
+      POSTGRES_USER: ms_user
+      POSTGRES_PASSWORD: ms_user_pswd
+      POSTGRES_DB: ms_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - micro-lesson
+
+  discovery:
+    container_name: discovery_cont
+    build:
+      context: ../../discovery
+      dockerfile: Dockerfile
+#    image: my-discovery-img
+    environment:
+      SPRING_APPLICATION_NAME: discovery
+    restart: no
+    ports:
+      - "8070:8070"
+    networks:
+      - micro-lesson
+
+  config_server:
+    container_name: configserver_cont
+    build:
+      context: ../../configserver
+      dockerfile: Dockerfile
+    environment:
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: "http://discovery:8070/eureka"
+      SPRING_APPLICATION_NAME: configserver
+    restart: no
+    ports:
+      - "8071:8071"
+    networks:
+      - micro-lesson
+    depends_on:
+      - discovery
+
+  gateway:
+    container_name: gateway_cont
+    build:
+      context: ../../gateway
+      dockerfile: Dockerfile
+    environment:
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: "http://discovery:8070/eureka"
+      SPRING_CONFIG_IMPORT: "optional:configserver:http://config_server:8071/"
+      SPRING_APPLICATION_NAME: gateway
+    restart: no
+    ports:
+      - "8072:8072"
+    networks:
+      - micro-lesson
+    depends_on:
+      - config_server
+      - discovery
+
+  card:
+    container_name: card_cont
+    build:
+      context: ../../card
+      dockerfile: Dockerfile
+    environment:
+      SPRING_APPLICATION_NAME: card
+      SPRING_PROFILES_ACTIVE: dev
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: "http://discovery:8070/eureka"
+      SPRING_CONFIG_IMPORT: "optional:configserver:http://config_server:8071/"
+      SPRING_DATASOURCE_URL: "jdbc:postgresql://db:5432/ms_db"
+      SPRING_DATASOURCE_USERNAME: ms_user
+      SPRING_DATASOURCE_PASSWORD: ms_user_pswd
+    restart: no
+    ports:
+      - "8082:8082"
+    networks:
+      - micro-lesson
+    depends_on:
+      - config_server
+      - db
+      - discovery
+
+  profile:
+    container_name: profile_cont
+    build:
+      context: ../../profile
+      dockerfile: Dockerfile
+    environment:
+      SPRING_APPLICATION_NAME: profile
+      SPRING_PROFILES_ACTIVE: dev
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: "http://discovery:8070/eureka"
+      SPRING_CONFIG_IMPORT: "optional:configserver:http://config_server:8071/"
+      SPRING_DATASOURCE_URL: "jdbc:postgresql://db:5432/ms_db"
+      SPRING_DATASOURCE_USERNAME: ms_user
+      SPRING_DATASOURCE_PASSWORD: ms_user_pswd
+    restart: no
+    ports:
+      - "8081:8081"
+    networks:
+      - micro-lesson
+    depends_on:
+      - config_server
+      - db
+      - discovery
+
+volumes:
+  micro-lesson:
+  postgres_data:
+
+networks:
+  micro-lesson:

@@ -12,5 +12,14 @@ Content-Type: application/json
 GET localhost:8082/api/v1/card/phone/998910171231
 correlation-id: "asdasdas"
 
+### Card message
+GET localhost:8072/api/v1/card/message
+
 ###
 GET http://localhost:8082/api/v1/card/e7a4fb35-f02b-45b9-a054-9476b59c6f0b/detail
+
+cd card && mvn clean package -DskipTests &&
+cd ../profile && mvn clean package -DskipTests &&
+cd ../notification && mvn clean package -DskipTests &&
+cd ../transaction && mvn clean package -DskipTests &&
+cd ../gateway && mvn clean package -DskipTests

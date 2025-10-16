@@ -15,9 +15,8 @@ spring:
     config:
       discovery:
         enabled: true
-        service-id: configserver
   config:
-    import: configserver:http://localhost:8071
+    import: optional:configserver:http://localhost:8071
 
 accounts:
   message: "Card server message 1234"
@@ -32,7 +31,7 @@ eureka:
     fetchRegistry: true
     registerWithEureka: true
     serviceUrl:
-      defaultZone: http://localhost:8070/eureka/
+      defaultZone: "http://localhost:8070/eureka"
 
 management:
   endpoints:

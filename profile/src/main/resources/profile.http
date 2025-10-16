@@ -29,7 +29,7 @@ Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJyb2xlcyI6WyJST0xFX1VTRVIiXSwidXNlc
 
 
 ### Using Gateway - Profile get message
-GET localhost:8081/api/v1/profile/message
+GET localhost:8072/api/v1/profile/message
 
 ###
 POST localhost:8081/actuator/refresh

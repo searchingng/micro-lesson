@@ -23,21 +23,14 @@ server:
 
 management:
   endpoints:
-    web:
-      exposure:
-        include: "*"
+    web.exposure.include: "*"
   endpoint:
-    health:
-      probes:
-        enabled: true
+    health.probes.enabled: true
   health:
-    readiness-state:
-      enabled: true
-    liveness-state:
-      enabled: true
+    readiness-state.enabled: true
+    liveness-state.enabled: true
   info:
-    env:
-      enabled: true
+    env.enabled: true
 
 eureka:
   instance:
@@ -46,7 +39,13 @@ eureka:
     fetchRegistry: true
     registerWithEureka: true
     serviceUrl:
-      defaultZone: "${EUREKA_URL:http://localhost:8070/eureka}"
+      defaultZone: "http://localhost:8070/eureka"
+
+info:
+  app:
+    name: ${spring.application.name}
+    description: "Config server description"
+    version: "1.0.0"
 
 encrypt:
   key: "!EnCrYptIOn111"
