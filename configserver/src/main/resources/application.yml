@@ -2,20 +2,21 @@ spring:
   application:
     name: "configserver"
   profiles:
-    active: git
+#    active: git
+    active: native
   cloud:
     config:
       server:
-#        native:
-#          search-locations: "classpath:/config"
-        git:
-          uri: https://github.com/searchingng/micro-lesson-config.git
-          username: searchingng
-          default-label: main
-          timeout: 5
-          clone-on-start: true
-          force-pull: true
-          password: "{cipher}bbaecba32b618050729dedc195974c550a40146d68b3c3fefe6f0b28dffbc072d2317df1304c395727fdc518795e1f79e8719b1292c37a705cdb510b5577470d"
+        native:
+          search-locations: "classpath:/config"
+#        git:
+#          uri: https://github.com/searchingng/micro-lesson-config.git
+#          username: searchingng
+#          default-label: main
+#          timeout: 5
+#          clone-on-start: true
+#          force-pull: true
+#          password: "{cipher}bbaecba32b618050729dedc195974c550a40146d68b3c3fefe6f0b28dffbc072d2317df1304c395727fdc518795e1f79e8719b1292c37a705cdb510b5577470d"
 
 server:
   port: 8071
@@ -45,7 +46,7 @@ eureka:
     fetchRegistry: true
     registerWithEureka: true
     serviceUrl:
-      defaultZone: http://localhost:8070/eureka/
+      defaultZone: "${EUREKA_URL:http://localhost:8070/eureka}"
 
 encrypt:
   key: "!EnCrYptIOn111"

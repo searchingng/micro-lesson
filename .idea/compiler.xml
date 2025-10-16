@@ -8,11 +8,12 @@
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <module name="notification" />
+        <module name="discovery" />
+        <module name="profile" />
         <module name="configserver" />
         <module name="card" />
         <module name="transaction" />
-        <module name="discovery" />
-        <module name="profile" />
+        <module name="gateway" />
       </profile>
     </annotationProcessing>
   </component>
@@ -21,6 +22,7 @@
       <module name="card" options="-parameters" />
       <module name="configserver" options="-parameters" />
       <module name="discovery" options="-parameters" />
+      <module name="gateway" options="-parameters" />
       <module name="notification" options="-parameters" />
       <module name="profile" options="-parameters" />
       <module name="transaction" options="-parameters" />
